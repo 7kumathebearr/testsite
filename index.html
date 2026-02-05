@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام نقطة البيع - POS System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ====== HEADER WITH NAVIGATION ====== -->
+<header class="header">
+  <div class="header-content">
+    <h1 class="logo">💼 POS Store</h1>
+    <nav class="nav-buttons">
+      <button class="nav-btn active" data-section="store">🛍️ المتجر</button>
+      <button class="nav-btn" data-section="cart">🛒 السلة</button>
+      <button class="nav-btn" data-section="admin">⚙️ الإدارة</button>
+      <button class="nav-btn" data-section="history">📂 السجل</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ====== MAIN CONTAINER ====== -->
+<main class="container">
+
+  <!-- ====== STORE SECTION ====== -->
+  <section id="store-section" class="section active">
+    <div class="section-content">
+      <h2>🛍️ قائمة المنتجات</h2>
+      <div class="search-container">
+        <input id="search" type="text" placeholder="🔍 ابحث عن منتج..." class="search-input">
+      </div>
+      <div class="products-grid" id="products"></div>
+    </div>
+  </section>
+
+  <!-- ====== CART SECTION ====== -->
+  <section id="cart-section" class="section">
+    <div class="section-content">
+      <h2>🛒 سلة التسوق</h2>
+      <div class="cart-wrapper">
+        <div class="cart-items" id="cart-items">
+          <p class="empty-message">السلة فارغة</p>
+        </div>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>عدد العناصر:</span>
+            <span id="cart-count">0</span>
+          </div>
+          <div class="summary-row">
+            <span>الإجمالي:</span>
+            <span id="cart-total">0</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>المجموع:</span>
+            <span id="total">0 د.ع</span>
+          </div>
+          <button id="checkout-btn" class="btn btn-primary btn-lg" disabled>🧾 إنشاء فاتورة</button>
+          <button id="clear-cart-btn" class="btn btn-secondary btn-lg">🗑️ مسح السلة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ADMIN SECTION ====== -->
+  <section id="admin-section" class="section">
+    <div class="section-content">
+      <h2>⚙️ لوحة إدارة المنتجات</h2>
+      <div class="admin-wrapper">
+        <div class="admin-form">
+          <h3>إضافة منتج جديد</h3>
+          <input id="pname" type="text" placeholder="اسم المنتج" class="form-input">
+          <input id="pprice" type="number" placeholder="السعر (د.ع)" class="form-input" min="1">
+          <div class="image-upload-container">
+            <label for="pimage" class="image-upload-label">📷 اختر صورة المنتج</label>
+            <input id="pimage" type="file" accept="image/*" style="display: none;">
+            <div id="image-preview" class="image-preview"></div>
+          </div>
+          <button id="add-product-btn" class="btn btn-success btn-lg">➕ إضافة منتج</button>
+        </div>
+        <div class="admin-list">
+          <h3>المنتجات الحالية</h3>
+          <div id="admin-products" class="admin-products-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HISTORY SECTION ====== -->
+  <section id="history-section" class="section">
+    <div class="section-content">
+      <h2>📂 سجل الفواتير</h2>
+      <div class="history-container">
+        <div id="history" class="history-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====== INVOICE PREVIEW MODAL ====== -->
+<div id="invoice-modal" class="modal">
+    <div class="modal-content large-modal">
+        <div class="modal-header">
+            <h2>إعداد الفاتورة</h2>
+            <button class="close-btn" onclick="closeInvoicePreview()">×</button>
+        </div>
+        
+        <div class="modal-body">
+            <div class="invoice-controls">
+                <div class="form-group">
+                    <label>اسم المندوب</label>
+                    <input type="text" id="rep-name" placeholder="اسم المندوب">
+                </div>
+                <div class="form-group">
+                    <label>تاريخ الإرسال</label>
+                    <input type="date" id="invoice-date">
+                </div>
+                <div class="form-group">
+                    <label>تسلسل الزبون</label>
+                    <input type="text" id="customer-seq" placeholder="123">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف الزبون</label>
+                    <input type="text" id="customer-phone" placeholder="07...">
+                </div>
+                <div class="form-group">
+                    <label>اسم المحل</label>
+                    <input type="text" id="shop-name" placeholder="سوبر ماركت...">
+                </div>
+                <div class="form-group">
+                    <label>العنوان (المنطقة/الشارع)</label>
+                    <input type="text" id="address-details" placeholder="المنطقة - الشارع">
+                </div>
+                 <div class="form-group">
+                    <label>ملاحظات إضافية</label>
+                    <input type="text" id="extra-note">
+                </div>
+            </div>
+
+            <hr>
+            <h3>معاينة الفاتورة</h3>
+            <div id="invoice-preview" class="paper-preview">
+                </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn secondary" onclick="closeInvoicePreview()">إغلاق</button>
+            <button class="btn primary" onclick="printInvoice()">🖨️ طباعة</button>
+            <button class="btn success" onclick="downloadInvoicePDF()">📥 تحميل PDF</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Printable RTL invoice template styles */
+@page { size: A4; margin: 18mm; }
+:root{
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --border-color: #000;
+}
+html,body{height:100%;}
+body{
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  direction: rtl;
+  background: #fff;
+  color:#000;
+  -webkit-print-color-adjust: exact;
+}
+.page{
+  width: calc(var(--page-width) - 36mm);
+  margin: 10mm auto;
+  padding: 14px;
+  border: 2px solid var(--border-color);
+  box-sizing: border-box;
+  background: #fff;
+}
+.inv-header{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:8px}
+.inv-title{margin:0;font-size:20px}
+.inv-left{width:48%}
+.inv-right{width:48%}
+.shop-block label, .field-row label, .address-block label{display:block;font-size:12px;margin-bottom:6px}
+.shop-block input, .field-row input, .address-block input, .account input{width:100%;padding:6px;border:1px solid #111;border-radius:2px;background:transparent}
+.field-row{display:flex;gap:8px;justify-content:flex-start}
+.field-row label{flex:1}
+.address-block{display:flex;gap:8px;margin-top:6px}
+.address-block label{flex:1}
+
+main{margin-top:6px}
+.items-table{width:100%;border-collapse:collapse;border:1px solid #000}
+.items-table th, .items-table td{border:1px solid #000;padding:8px;vertical-align:top}
+.items-table th{background:#fff;font-weight:700}
+.items-table tbody td{height:28px}
+.items-table tbody td:nth-child(2){min-width:320px}
+.items-table tbody td{padding:10px}
+.num{text-align:center;font-weight:600}
+
+.inv-footer{margin-top:10px;border-top:2px solid #000;padding-top:10px}
+.inv-footer > div{display:inline-block;vertical-align:top;margin-right:18px}
+.status span,.payments span,.delivery-time span{font-weight:700;margin-left:6px}
+.payments label, .status label, .delivery-time label{margin-left:10px}
+.account label{display:block}
+.account input{width:220px}
+
+.signatures{display:flex;gap:30px;margin-top:14px}
+.sig-box{flex:1}
+.sig-line{border-bottom:1px solid #000;height:44px}
+.sig-label{font-size:12px;margin-top:6px;text-align:center}
+
+.print-controls{position:fixed;left:12px;bottom:12px}
+.no-print{display:block}
+
+@media print{
+  .print-controls, .no-print{display:none}
+  body{margin:0}
+  .page{margin:0;border:none;padding:0}
+}

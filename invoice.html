@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>نموذج فاتورة قابلة للطباعة</title>
+  <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+  <div class="page">
+    <header class="inv-header">
+      <div class="inv-left">
+        <h1 class="inv-title">فاتورة تسليم</h1>
+        <div class="shop-block">
+          <label>اسم المحل<br><input type="text" name="shop_name" placeholder="اسم المحل"></label>
+          <label>اسم صاحب رقم الهاتف<br><input type="text" name="owner_name" placeholder="اسم صاحب رقم الهاتف"></label>
+        </div>
+      </div>
+
+      <div class="inv-right">
+        <div class="field-row">
+          <label>اسم المندوب<br><input type="text" name="rep_name" placeholder="اسم المندوب"></label>
+          <label>تاريخ الارسال<br><input type="date" name="send_date"></label>
+        </div>
+        <div class="field-row">
+          <label>تسلسل الزبون<br><input type="text" name="customer_seq" placeholder="تسلسل الزبون"></label>
+          <label>رقم هاتف الزبون<br><input type="text" name="customer_phone" placeholder="رقم هاتف الزبون"></label>
+        </div>
+        <div class="address-block">
+          <label>المنطقة<br><input type="text" name="area" placeholder="المنطقة"></label>
+          <label>الشارع<br><input type="text" name="street" placeholder="الشارع"></label>
+          <label>اقرب نقطة دالة<br><input type="text" name="landmark" placeholder="اقرب نقطة دالة"></label>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <table class="items-table" cellspacing="0" cellpadding="4">
+        <thead>
+          <tr>
+            <th style="width:40px">ت</th>
+            <th style="width:320px">اسم المادة</th>
+            <th style="width:100px">العدد</th>
+            <th style="width:140px">الكمية / النوع</th>
+            <th style="width:220px">الملاحظات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 25 empty rows -->
+          <!-- Numbering provided in first column -->
+          
+          <!-- Rows generated statically for reliable printed layout -->
+          <tr><td class="num">1</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">2</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">3</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">4</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">5</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">6</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">7</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">8</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">9</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">10</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">11</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">12</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">13</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">14</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">15</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">16</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">17</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">18</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">19</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">20</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">21</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">22</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">23</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">24</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="num">25</td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="inv-footer">
+      <div class="status">
+        <span>حالة الزبون:</span>
+        <label><input type="checkbox"> جديد</label>
+        <label><input type="checkbox"> قديم</label>
+      </div>
+
+      <div class="account">
+        <label>الحساب السابق<br><input type="text" name="prev_account" placeholder="الحساب السابق"></label>
+      </div>
+
+      <div class="payments">
+        <span>طرق الدفع:</span>
+        <label><input type="checkbox"> آجل</label>
+        <label><input type="checkbox"> نقدا</label>
+        <label><input type="checkbox"> السابق نقدا</label>
+        <label><input type="checkbox"> الجديد نقدا</label>
+      </div>
+
+      <div class="delivery-time">
+        <span>وقت التوصيل:</span>
+        <label><input type="checkbox"> صباحا</label>
+        <label><input type="checkbox"> مساء</label>
+        <label><input type="checkbox"> مفتوح</label>
+      </div>
+
+      <div class="signatures">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-label">اسم المندوب / التوقيع</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-label">اسم الزبون / التوقيع</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="print-controls no-print">
+    <button onclick="window.print()">طباعة</button>
+  </div>
+</body>
+</html>
